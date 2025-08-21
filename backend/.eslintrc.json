@@ -1,11 +1,3 @@
-{
-  "env": { "browser": true, "es2021": true, "node": true },
-  "extends": ["eslint:recommended"],
-  "parserOptions": { "ecmaVersion": 2022, "sourceType": "module" },
-  "rules": {
-    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }],
-    "no-console": "off",
-    "semi": ["error", "always"],
-    "quotes": ["error", "single", { "avoidEscape": true }],
-  }
-}
+version https://git-lfs.github.com/spec/v1
+oid sha256:4cc1f354cfcefdd58d535ef14b50dfb8dfbfbf108ee29536bfe32474c9568265
+size 405
