@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>TwinMind Transcriber</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <!-- subtle background glow -->
+  <div class="bg-orbs" aria-hidden="true"></div>
+
+  <main class="shell">
+    <div class="accent-strip" aria-hidden="true"></div>
+
+    <!-- Header / Status -->
+    <header class="topbar">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" class="brand-mark">
+          <rect x="2.5" y="5.5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M2.5 8.5h19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <h1>Transcriber</h1>
+      </div>
+
+      <div class="status-cluster">
+        <div class="rec-wrap">
+          <span id="rec-dot" class="dot" aria-hidden="true"></span>
+          <div class="eq" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+        <span id="status-text" class="status-text" aria-live="polite">Idle</span>
+        <span class="pill"><span class="pill-label">Timer</span><span id="timer" class="pill-value">00:00</span></span>
+        <span class="pill"><span class="pill-label">Conn</span><span id="conn" class="pill-value">disconnected</span></span>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <section id="controls" class="card controls" aria-label="Recording controls">
+      <div class="btn-row">
+        <button id="startBtn" class="btn btn--primary" title="S"><span class="btn-icon" aria-hidden="true">●</span>Start</button>
+        <button id="pauseBtn" class="btn" disabled title="P">Pause</button>
+        <button id="resumeBtn" class="btn" disabled title="R">Resume</button>
+        <button id="stopBtn" class="btn btn--danger" disabled title="X">Stop</button>
+        <div class="spacer"></div>
+        <label class="select-wrap" title="Processing mode">
+          <select id="modeSelect">
+            <option value="auto">Auto </option>
+            <option value="streaming">Streaming</option>
+            <option value="chunked">Chunked </option>
+          </select>
+        </label>
+      </div>
+
+      <div class="btn-row secondary">
+        <div class="left">
+          <button id="exportTxt" class="btn btn--ghost" title="Export as .txt">Export .txt</button>
+          <button id="exportJson" class="btn btn--ghost" title="Export as .json">Export .json</button>
+          <button id="copyBtn" class="btn btn--ghost" title="Copy transcript">Copy</button>
+        </div>
+        <div class="meta-inline">
+          <span class="meta-line" title="Current tab">Tab: <strong id="tabTitle">—</strong></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transcript -->
+    <section id="transcript" class="card transcript" aria-live="polite" aria-label="Live transcription">
+      <pre id="text"></pre>
+    </section>
+
+    <footer class="footnote">
+      <small>Shortcuts: <b>S</b>=start, <b>P</b>=pause, <b>R</b>=resume, <b>X</b>=stop</small>
+    </footer>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+flowchart TD
+  %% ==== UI LAYER ====
+  subgraph Browser["Chrome Extension (MV3)"]
+    direction TB
+    subgraph UI["Sidepanel UI"]
+      UI_Controls["Controls: Start / Pause / Resume / Stop"]
+      UI_Status["Status: Rec / Conn / Timer"]
+      UI_Transcript["Transcript View"]
+      UI_Export["Export / Copy"]
+    end
+
+    subgraph Capture["Audio Capture & Encoding"]
+      CAP_Tab["tabCapture (primary)"]
+      CAP_Display["getDisplayMedia (fallback)"]
+      ENC_Stream["MediaRecorder 1s (streaming)"]
+      ENC_Chunk["MediaRecorder 30s (chunked)"]
+    end
+
+    subgraph Transport["Networking"]
+      NET_WS["WebSocket: /stt/stream"]
+      NET_HTTP["HTTP: /stt/chunk"]
+    end
+
+    subgraph Storage["Local Storage"]
+      IDB["IndexedDB Queue (retry, backoff, cap)"]
+      CFG["chrome.storage.sync (mode, URLs, prefs)"]
+    end
+
+    SW["Service Worker (optional autosync)"]
+  end
+
+  %% ==== BACKEND LAYER ====
+  subgraph Backend["Backend Service"]
+    API_Stream["/stt/stream (WS proxy)"]
+    API_Chunk["/stt/chunk (HTTP)"]
+    AGG["Aggregator (timestamps, labels)"]
+  end
+
+  %% ==== PROVIDERS ====
+  subgraph Providers["STT Providers"]
+    STT_Google["Google STT"]
+    STT_Deepgram["Deepgram Fallback"]
+  end
+
+  %% ==== FLOWS ====
+  UI_Controls -->|Start/Pause/Stop| Capture
+  UI_Controls --> CFG
+
+  CAP_Tab --> ENC_Stream
+  CAP_Display --> ENC_Stream
+  CAP_Tab --> ENC_Chunk
+  CAP_Display --> ENC_Chunk
+
+  ENC_Stream -->|1s| NET_WS --> API_Stream --> STT_Google --> API_Stream
+  ENC_Chunk -->|30s| NET_HTTP --> API_Chunk --> STT_Google --> API_Chunk
+
+  API_Stream --> AGG --> UI_Transcript
+  API_Chunk --> AGG --> UI_Transcript
+
+  %% Offline path
+  ENC_Chunk --> IDB
+  SW --> IDB --> NET_HTTP
+
+  %% Provider fallback
+  Backend --> STT_Deepgram

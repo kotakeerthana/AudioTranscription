@@ -1,0 +1,30 @@
+{
+  "name": "AUDIO TRANSCRIPTION",
+  "description": "Capture tab audio and transcribe in real-time with streaming + offline fallback.",
+  "version": "1.0.0",
+  "manifest_version": 3,
+  "minimum_chrome_version": "88",
+  "icons": { "128": "icons/icon128.png" },
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "storage",
+    "sidePanel",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://localhost:8080/*",
+    "https://api.deepgram.com/*"
+  ],
+  "background": {
+    "service_worker": "service_worker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel/sidepanel.html"
+  },
+  "options_page": "options/options.html",
+  "action": {
+    "default_title": "Open Transcriber"
+  }
+}

@@ -1,0 +1,13 @@
+# Node
+node_modules/
+dist/
+build/
+
+# Secrets 
+backend/.env
+backend/keys/*.json
+backend/keys/**/*.json
+*.pem
+*.key
+*.p12
+*.pfx

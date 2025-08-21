@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Transcriber Options</title>
+  <style>
+    body{font:14px system-ui;padding:20px}
+    label{display:block;margin-top:12px}
+    input,select{width:420px;max-width:100%}
+    small{color:#666}
+  </style>
+</head>
+<body>
+  <h2>Settings</h2>
+  <label>Backend URL (Google STT proxy)
+    <input id="backendURL" placeholder="http://localhost:8080" />
+  </label>
+  <label>Default Mode
+    <select id="mode">
+      <option value="auto">Auto (fallback)</option>
+      <option value="streaming">Streaming</option>
+      <option value="chunked">Chunked (30s)</option>
+    </select>
+  </label>
+  <label>
+    <input id="micEnabled" type="checkbox" />
+    Enable Microphone 
+  </label>
+  <label>Timestamp interval (seconds)
+    <input id="tsInterval" type="number" min="5" value="15" />
+  </label>
+  <label>Deepgram API Key (fallback; dev only)
+    <input id="dgKey" placeholder="Token xxxx" />
+    <small>Optional fallback using free tier; do not ship with your key embedded.</small>
+  </label>
+  <p><button id="save">Save</button> <span id="msg"></span></p>
+
+  <script>
+    (async function() {
+      const el = id => document.getElementById(id);
+      const st = await chrome.storage.sync.get(["backendURL","mode","timestampIntervalSec","deepgramKey","micEnabled"]);
+      el("backendURL").value = st.backendURL || "http://localhost:8080";
+      el("mode").value = st.mode || "streaming";
+      el("tsInterval").value = st.timestampIntervalSec ?? 15;
+      el("dgKey").value = st.deepgramKey || "";
+      el("micEnabled").checked = !!st.micEnabled;
+      el("save").onclick = async () => {
+        await chrome.storage.sync.set({
+          backendURL: el("backendURL").value.trim(),
+          mode: el("mode").value,
+          timestampIntervalSec: Number(el("tsInterval").value),
+          deepgramKey: el("dgKey").value.trim(),
+          micEnabled: el("micEnabled").checked
+        });
+        el("msg").textContent = "Saved!";
+        setTimeout(()=> el("msg").textContent = "", 1200);
+      };
+    })();
+  </script>
+</body>
+</html>
