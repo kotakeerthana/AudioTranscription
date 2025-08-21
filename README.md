@@ -2,9 +2,6 @@
 
 Capture audio from the **active Chrome tab** and transcribe it in near real-time. Includes **Streaming** (live), **Chunked (30s)** with **auto-fallback**, **offline queueing + auto-sync**, exports, and a clean sidepanel UI.
 
-- **Demo video (2–3 min):** `<ADD_LINK>`
-- **Public backend URL:** `<ADD_DEPLOYED_BACKEND_URL>` (use `http://localhost:8080` for local dev)
-
 ---
 
 ## Table of Contents
