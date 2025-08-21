@@ -11,3 +11,4 @@ backend/keys/**/*.json
 *.key
 *.p12
 *.pfx
+reports/data/*.json 
